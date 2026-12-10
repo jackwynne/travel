@@ -20,8 +20,8 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import { api } from "../../../convex/_generated/api";
-import type { Doc } from "../../../convex/_generated/dataModel";
 import { CountryForm } from "./CountryForm";
+import type { Doc } from "../../../convex/_generated/dataModel";
 
 export function CountryTable() {
 	const countries = useQuery(api.functions.country.getMany);

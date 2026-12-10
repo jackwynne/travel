@@ -1,8 +1,8 @@
 "use client";
 
-import MapLibreGL, { type PopupOptions, type MarkerOptions } from "maplibre-gl";
+import * as MapLibreGL from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { useTheme } from "@/hooks/theme-provider";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import {
   createContext,
   forwardRef,
@@ -14,13 +14,19 @@ import {
   useMemo,
   useRef,
   useState,
-  type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { X, Minus, Plus, Locate, Maximize, Loader2 } from "lucide-react";
+import { Loader2, Locate, Maximize, Minus, Plus, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import React from "react";
+import { useTheme } from "@/hooks/theme-provider";
+import type * as GeoJSON from "geojson";
+import type React from "react";
+import type { ReactNode } from "react";
+
+if (typeof window !== "undefined") {
+  MapLibreGL.setWorkerUrl(workerUrl);
+}
 
 type MapContextValue = {
   map: MapLibreGL.Map | null;
@@ -65,7 +71,7 @@ const DefaultLoader = () => (
   </div>
 );
 
-const Map = forwardRef<MapRef, MapProps>(function Map(
+const Map = forwardRef<MapRef, MapProps>(function MapComponent(
   { children, styles, ...props },
   ref
 ) {
@@ -74,6 +80,7 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
   const [isLoaded, setIsLoaded] = useState(false);
   const [isStyleLoaded, setIsStyleLoaded] = useState(false);
   const [isContainerReady, setIsContainerReady] = useState(false);
+  const [isMapUnavailable, setIsMapUnavailable] = useState(false);
   const { theme: resolvedTheme } = useTheme();
   const currentStyleRef = useRef<MapStyleOption | null>(null);
 
@@ -103,7 +110,7 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
     // Wait for dimensions via ResizeObserver
     const resizeObserver = new ResizeObserver((entries) => {
       const entry = entries[0];
-      if (entry && entry.contentRect.width > 0 && entry.contentRect.height > 0) {
+      if (entry.contentRect.width > 0 && entry.contentRect.height > 0) {
         resizeObserver.disconnect();
         setIsContainerReady(true);
       }
@@ -121,21 +128,30 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
       resolvedTheme === "dark" ? mapStyles.dark : mapStyles.light;
     currentStyleRef.current = initialStyle;
 
-    const map = new MapLibreGL.Map({
-      container: containerRef.current,
-      style: initialStyle,
-      renderWorldCopies: false,
-      attributionControl: {
-        compact: true,
-      },
-      ...props,
-    });
+    let map: MapLibreGL.Map;
+    try {
+      map = new MapLibreGL.Map({
+        container: containerRef.current,
+        style: initialStyle,
+        renderWorldCopies: false,
+        attributionControl: {
+          compact: true,
+        },
+        ...props,
+      });
+    } catch (error) {
+      if (!(error instanceof MapLibreGL.GPUInitializationError)) throw error;
+
+      setIsMapUnavailable(true);
+      return;
+    }
 
     const styleDataHandler = () => setIsStyleLoaded(true);
     const loadHandler = () => setIsLoaded(true);
 
     map.on("load", loadHandler);
     map.on("styledata", styleDataHandler);
+    setIsMapUnavailable(false);
     setMapInstance(map);
 
     return () => {
@@ -150,7 +166,7 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
   }, [isContainerReady]);
 
   useEffect(() => {
-    if (!mapInstance || !resolvedTheme) return;
+    if (!mapInstance) return;
 
     const newStyle =
       resolvedTheme === "dark" ? mapStyles.dark : mapStyles.light;
@@ -180,7 +196,15 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
   return (
     <MapContext.Provider value={contextValue}>
       <div ref={containerRef} className="relative w-full h-full">
-        {isLoading && <DefaultLoader />}
+        {isMapUnavailable && (
+          <p
+            role="status"
+            className="absolute inset-0 grid place-items-center bg-muted p-4 text-center text-sm text-muted-foreground"
+          >
+            The interactive map is unavailable because this browser could not start WebGL 2.
+          </p>
+        )}
+        {!isMapUnavailable && isLoading && <DefaultLoader />}
         {/* SSR-safe: children render only when map is loaded on client */}
         {mapInstance && children}
       </div>
@@ -222,9 +246,17 @@ type MapMarkerProps = {
   onDrag?: (lngLat: { lng: number; lat: number }) => void;
   /** Callback when marker drag ends (requires draggable: true) */
   onDragEnd?: (lngLat: { lng: number; lat: number }) => void;
-} & Omit<MarkerOptions, "element">;
+} & Omit<MapLibreGL.MarkerOptions, "element">;
 
-function MapMarker({
+function MapMarker(props: MapMarkerProps) {
+  if (!Number.isFinite(props.longitude) || !Number.isFinite(props.latitude)) {
+    return null;
+  }
+
+  return <MountedMapMarker {...props} />;
+}
+
+function MountedMapMarker({
   longitude,
   latitude,
   children,
@@ -239,10 +271,6 @@ function MapMarker({
 }: MapMarkerProps) {
   const { map } = useMap();
 
-  if (!Number.isFinite(longitude) || !Number.isFinite(latitude)) {
-    return null;
-  }
-
   const marker = useMemo(() => {
     const markerInstance = new MapLibreGL.Marker({
       ...markerOptions,
@@ -254,13 +282,10 @@ function MapMarker({
     const handleMouseEnter = (e: MouseEvent) => onMouseEnter?.(e);
     const handleMouseLeave = (e: MouseEvent) => onMouseLeave?.(e);
 
-    markerInstance.getElement()?.addEventListener("click", handleClick);
-    markerInstance
-      .getElement()
-      ?.addEventListener("mouseenter", handleMouseEnter);
-    markerInstance
-      .getElement()
-      ?.addEventListener("mouseleave", handleMouseLeave);
+    const element = markerInstance.getElement();
+    element.addEventListener("click", handleClick);
+    element.addEventListener("mouseenter", handleMouseEnter);
+    element.addEventListener("mouseleave", handleMouseLeave);
 
     const handleDragStart = () => {
       const lngLat = markerInstance.getLngLat();
@@ -363,7 +388,7 @@ type MarkerPopupProps = {
   className?: string;
   /** Show a close button in the popup (default: false) */
   closeButton?: boolean;
-} & Omit<PopupOptions, "className" | "closeButton">;
+} & Omit<MapLibreGL.PopupOptions, "className" | "closeButton">;
 
 function MarkerPopup({
   children,
@@ -444,7 +469,7 @@ type MarkerTooltipProps = {
   children: ReactNode;
   /** Additional CSS classes for the tooltip container */
   className?: string;
-} & Omit<PopupOptions, "className" | "closeButton" | "closeOnClick">;
+} & Omit<MapLibreGL.PopupOptions, "className" | "closeButton" | "closeOnClick">;
 
 function MarkerTooltip({
   children,
@@ -477,12 +502,13 @@ function MarkerTooltip({
     };
     const handleMouseLeave = () => tooltip.remove();
 
-    marker.getElement()?.addEventListener("mouseenter", handleMouseEnter);
-    marker.getElement()?.addEventListener("mouseleave", handleMouseLeave);
+    const element = marker.getElement();
+    element.addEventListener("mouseenter", handleMouseEnter);
+    element.addEventListener("mouseleave", handleMouseLeave);
 
     return () => {
-      marker.getElement()?.removeEventListener("mouseenter", handleMouseEnter);
-      marker.getElement()?.removeEventListener("mouseleave", handleMouseLeave);
+      element.removeEventListener("mouseenter", handleMouseEnter);
+      element.removeEventListener("mouseleave", handleMouseLeave);
       tooltip.remove();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -771,7 +797,7 @@ type MapPopupProps = {
   className?: string;
   /** Show a close button in the popup (default: false) */
   closeButton?: boolean;
-} & Omit<PopupOptions, "className" | "closeButton">;
+} & Omit<MapLibreGL.PopupOptions, "className" | "closeButton">;
 
 function MapPopup({
   longitude,
@@ -869,7 +895,7 @@ type MapRouteProps = {
   /** Optional unique identifier for the route layer */
   id?: string;
   /** Array of [longitude, latitude] coordinate pairs defining the route */
-  coordinates: [number, number][];
+  coordinates: Array<[number, number]>;
   /** Line color as CSS color value (default: "#4285F4") */
   color?: string;
   /** Line width in pixels (default: 3) */
@@ -946,7 +972,7 @@ function MapRoute({
   useEffect(() => {
     if (!isLoaded || !map || coordinates.length < 2) return;
 
-    const source = map.getSource(sourceId) as MapLibreGL.GeoJSONSource;
+    const source = map.getSource<MapLibreGL.GeoJSONSource>(sourceId);
     if (source) {
       source.setData({
         type: "Feature",
@@ -1006,10 +1032,10 @@ function MapRoute({
 }
 
 type MapClusterLayerProps<
-  P extends GeoJSON.GeoJsonProperties = GeoJSON.GeoJsonProperties
+  TProperties extends GeoJSON.GeoJsonProperties = GeoJSON.GeoJsonProperties
 > = {
   /** GeoJSON FeatureCollection data or URL to fetch GeoJSON from */
-  data: string | GeoJSON.FeatureCollection<GeoJSON.Point, P>;
+  data: string | GeoJSON.FeatureCollection<GeoJSON.Point, TProperties>;
   /** Maximum zoom level to cluster points on (default: 14) */
   clusterMaxZoom?: number;
   /** Radius of each cluster when clustering points in pixels (default: 50) */
@@ -1022,7 +1048,7 @@ type MapClusterLayerProps<
   pointColor?: string;
   /** Callback when an unclustered point is clicked */
   onPointClick?: (
-    feature: GeoJSON.Feature<GeoJSON.Point, P>,
+    feature: GeoJSON.Feature<GeoJSON.Point, TProperties>,
     coordinates: [number, number]
   ) => void;
   /** Callback when a cluster is clicked. If not provided, zooms into the cluster */
@@ -1034,7 +1060,7 @@ type MapClusterLayerProps<
 };
 
 function MapClusterLayer<
-  P extends GeoJSON.GeoJsonProperties = GeoJSON.GeoJsonProperties
+  TProperties extends GeoJSON.GeoJsonProperties = GeoJSON.GeoJsonProperties
 >({
   data,
   clusterMaxZoom = 14,
@@ -1044,7 +1070,7 @@ function MapClusterLayer<
   pointColor = "#3b82f6",
   onPointClick,
   onClusterClick,
-}: MapClusterLayerProps<P>) {
+}: MapClusterLayerProps<TProperties>) {
   const { map, isLoaded } = useMap();
   const id = useId();
   const sourceId = `cluster-source-${id}`;
@@ -1145,7 +1171,7 @@ function MapClusterLayer<
   useEffect(() => {
     if (!isLoaded || !map || typeof data === "string") return;
 
-    const source = map.getSource(sourceId) as MapLibreGL.GeoJSONSource;
+    const source = map.getSource<MapLibreGL.GeoJSONSource>(sourceId);
     if (source) {
       source.setData(data);
     }
@@ -1204,9 +1230,7 @@ function MapClusterLayer<
 
     // Cluster click handler - zoom into cluster
     const handleClusterClick = async (
-      e: MapLibreGL.MapMouseEvent & {
-        features?: MapLibreGL.MapGeoJSONFeature[];
-      }
+      e: MapLibreGL.MapLayerMouseEvent
     ) => {
       const features = map.queryRenderedFeatures(e.point, {
         layers: [clusterLayerId],
@@ -1214,8 +1238,8 @@ function MapClusterLayer<
       if (!features.length) return;
 
       const feature = features[0];
-      const clusterId = feature.properties?.cluster_id as number;
-      const pointCount = feature.properties?.point_count as number;
+      const { cluster_id: clusterId, point_count: pointCount } = feature.properties;
+      if (typeof clusterId !== "number" || typeof pointCount !== "number") return;
       const coordinates = (feature.geometry as GeoJSON.Point).coordinates as [
         number,
         number
@@ -1225,7 +1249,8 @@ function MapClusterLayer<
         onClusterClick(clusterId, coordinates, pointCount);
       } else {
         // Default behavior: zoom to cluster expansion zoom
-        const source = map.getSource(sourceId) as MapLibreGL.GeoJSONSource;
+        const source = map.getSource<MapLibreGL.GeoJSONSource>(sourceId);
+        if (!source) return;
         const zoom = await source.getClusterExpansionZoom(clusterId);
         map.easeTo({
           center: coordinates,
@@ -1236,9 +1261,7 @@ function MapClusterLayer<
 
     // Unclustered point click handler
     const handlePointClick = (
-      e: MapLibreGL.MapMouseEvent & {
-        features?: MapLibreGL.MapGeoJSONFeature[];
-      }
+      e: MapLibreGL.MapLayerMouseEvent
     ) => {
       if (!onPointClick || !e.features?.length) return;
 
@@ -1253,7 +1276,7 @@ function MapClusterLayer<
       }
 
       onPointClick(
-        feature as unknown as GeoJSON.Feature<GeoJSON.Point, P>,
+        feature as unknown as GeoJSON.Feature<GeoJSON.Point, TProperties>,
         coordinates
       );
     };

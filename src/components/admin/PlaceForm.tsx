@@ -77,7 +77,7 @@ export function PlaceForm({
 	const form = useForm({
 		defaultValues: {
 			name: place?.name ?? "",
-			category: (place?.category ?? "other") as PlaceCategory,
+			category: place?.category ?? "other",
 			description: place?.description ?? "",
 			address: place?.address ?? "",
 			rating: place?.rating ?? undefined,
@@ -163,15 +163,15 @@ export function PlaceForm({
 					return (
 						<div className="space-y-2">
 							<Label>Category</Label>
-							<Select
+							<Select<PlaceCategory>
 								value={field.state.value}
-								onValueChange={(value) =>
-									field.handleChange(value as PlaceCategory)
-								}
+								onValueChange={(value) => {
+									if (value !== null) field.handleChange(value);
+								}}
 							>
 								<SelectTrigger className="w-full">
 									<SelectValue>
-										{field.state.value && formatCategory(field.state.value)}
+										{formatCategory(field.state.value)}
 									</SelectValue>
 								</SelectTrigger>
 								<SelectContent>
@@ -283,7 +283,7 @@ export function PlaceForm({
 					<div className="space-y-2">
 						<Label htmlFor="notes">Notes (Optional)</Label>
 						<Textarea
-							value={field.state.value ?? ""}
+							value={field.state.value}
 							onBlur={field.handleBlur}
 							onChange={(e) => field.handleChange(e.target.value)}
 							placeholder="Any additional notes..."

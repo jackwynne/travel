@@ -20,8 +20,8 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import { api } from "../../../convex/_generated/api";
-import type { Doc, Id } from "../../../convex/_generated/dataModel";
 import { RouteForm } from "./RouteForm";
+import type { Doc, Id } from "../../../convex/_generated/dataModel";
 
 interface RouteTableProps {
 	cityId: Id<"city">;

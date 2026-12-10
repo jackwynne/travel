@@ -4,12 +4,9 @@ import { useCallback, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-	createThumbnail,
-	type ExifData,
-	extractExifData,
-} from "@/lib/image-utils";
+import { createThumbnail, extractExifData } from "@/lib/image-utils";
 import { api } from "../../../convex/_generated/api";
+import type { ExifData } from "@/lib/image-utils";
 import type { Id } from "../../../convex/_generated/dataModel";
 
 interface ConcertImageUploadFormProps {
@@ -57,7 +54,7 @@ export function ConcertImageUploadForm({
 			try {
 				const preview = URL.createObjectURL(file);
 				const arrayBuffer = await file.arrayBuffer();
-				const exifData = await extractExifData(arrayBuffer);
+				const exifData = extractExifData(arrayBuffer);
 				const thumbnail = await createThumbnail(file);
 
 				setProcessedImage({

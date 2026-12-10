@@ -28,7 +28,7 @@ export const create = mutation({
 	returns: v.id("city"),
 	handler: async (ctx, args) => {
 		await requireAuth(ctx);
-		const country = await ctx.db.get(args.city.countryId);
+		const country = await ctx.db.get("country", args.city.countryId);
 		if (!country) {
 			throw new Error("Country not found");
 		}
@@ -49,19 +49,19 @@ export const update = mutation({
 	handler: async (ctx, args) => {
 		await requireAuth(ctx);
 		const { _id, _creationTime, ...updates } = args.city;
-		const city = await ctx.db.get(_id);
+		const city = await ctx.db.get("city", _id);
 		if (!city) {
 			throw new Error("City not found");
 		}
 
 		if (updates.countryId) {
-			const country = await ctx.db.get(updates.countryId);
+			const country = await ctx.db.get("country", updates.countryId);
 			if (!country) {
 				throw new Error("Country not found");
 			}
 		}
 
-		return await ctx.db.patch(_id, {
+		return await ctx.db.patch("city", _id, {
 			...updates,
 		});
 	},
@@ -76,7 +76,7 @@ export const getOne = query({
 	},
 	returns: v.union(cityValidator, v.null()),
 	handler: async (ctx, args) => {
-		return await ctx.db.get(args.id);
+		return await ctx.db.get("city", args.id);
 	},
 });
 
@@ -110,11 +110,11 @@ export const remove = mutation({
 	returns: v.null(),
 	handler: async (ctx, args) => {
 		await requireAuth(ctx);
-		const city = await ctx.db.get(args.id);
+		const city = await ctx.db.get("city", args.id);
 		if (!city) {
 			throw new Error("City not found");
 		}
-		await ctx.db.delete(args.id);
+		await ctx.db.delete("city", args.id);
 		return null;
 	},
 });
@@ -132,12 +132,12 @@ export const copyFromImage = mutation({
 	returns: v.null(),
 	handler: async (ctx, args) => {
 		await requireAuth(ctx);
-		const city = await ctx.db.get(args.cityId);
+		const city = await ctx.db.get("city", args.cityId);
 		if (!city) {
 			throw new Error("City not found");
 		}
 
-		const image = await ctx.db.get(args.imageId);
+		const image = await ctx.db.get("image", args.imageId);
 		if (!image) {
 			throw new Error("Image not found");
 		}
@@ -162,7 +162,7 @@ export const copyFromImage = mutation({
 		}
 
 		if (Object.keys(updates).length > 0) {
-			await ctx.db.patch(args.cityId, updates);
+			await ctx.db.patch("city", args.cityId, updates);
 		}
 
 		return null;

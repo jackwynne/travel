@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { api } from "../../../convex/_generated/api";
-import type { Id } from "../../../convex/_generated/dataModel";
+import type { Doc } from "../../../convex/_generated/dataModel";
 
 const imageSchema = z.object({
 	description: z.string().optional(),
@@ -17,23 +17,7 @@ const imageSchema = z.object({
 	featured: z.boolean().optional(),
 });
 
-type ImageWithUrl = {
-	_id: Id<"image">;
-	_creationTime: number;
-	bucket: string;
-	key: string;
-	dateTime?: number;
-	lat?: number;
-	lng?: number;
-	description?: string;
-	iconImage?: string;
-	featured?: boolean;
-	location?: {
-		imageType: "place" | "city" | "concert";
-		locationId: Id<"place"> | Id<"city"> | Id<"concert">;
-	};
-	url: string | null;
-};
+export type ImageWithUrl = Doc<"image"> & { url: string | null };
 
 interface ImageEditFormProps {
 	image: ImageWithUrl;

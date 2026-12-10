@@ -20,8 +20,8 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import { api } from "../../../convex/_generated/api";
-import type { Doc, Id } from "../../../convex/_generated/dataModel";
 import { CityForm } from "./CityForm";
+import type { Doc, Id } from "../../../convex/_generated/dataModel";
 
 interface CityTableProps {
 	countryId: Id<"country">;

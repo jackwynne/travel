@@ -16,32 +16,32 @@
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "convex/react";
 import { useEffect, useState } from "react";
-import { api } from "../../../convex/_generated/api";
-import type { Id } from "../../../convex/_generated/dataModel";
-import { PlaceCard, PlaceCardSkeleton } from "@/components/PlaceCard";
-import { Button } from "@/components/ui/button";
+import {
+	ArrowRight,
+	ArrowUpRight,
+	ChevronRight,
+	Globe,
+	MapPin,
+	Plane,
+	Plus,
+	Settings,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
 	Map,
+	MapControls,
 	MapMarker,
 	MarkerContent,
 	MarkerTooltip,
-	MapControls,
 	useMap,
 } from "@/components/ui/map";
-import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
-import {
-	ArrowRight,
-	Globe,
-	MapPin,
-	ChevronRight,
-	Settings,
-	ArrowUpRight,
-	Plus,
-	Plane,
-} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { PlaceCard, PlaceCardSkeleton } from "@/components/PlaceCard";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { OptionsFloatingNav } from "@/components/OptionsFloatingNav";
+import { api } from "../../../convex/_generated/api";
+import type { Id } from "../../../convex/_generated/dataModel";
 
 export const Route = createFileRoute("/options/index-option-5b")({
 	component: Home,

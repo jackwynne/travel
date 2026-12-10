@@ -3,12 +3,11 @@
 import * as React from "react"
 import { Link, useParams, useRouterState } from "@tanstack/react-router"
 import { useQuery } from "convex/react"
-import { api } from "../../../convex/_generated/api"
-import { ChevronRight, Globe, Building2, Palette, Home, Plane, PlaneTakeoff, Star, Music } from "lucide-react"
+import { Building2, ChevronRight, Globe, Home, Music, Palette, Plane, PlaneTakeoff, Star } from "lucide-react"
 import {
   Collapsible,
-  CollapsibleTrigger,
   CollapsibleContent,
+  CollapsibleTrigger,
 } from "@/components/ui/collapsible"
 import {
   Sidebar,
@@ -25,19 +24,19 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar"
+import { api } from "../../../convex/_generated/api"
 import { ThemeToggle } from "../ThemeToggle"
 
 const SIDEBAR_EXPANDED_KEY = "admin-sidebar-expanded-countries"
 
 export function AdminSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
-  const params = useParams({ strict: false }) as { countryId?: string; cityId?: string; placeId?: string }
-  const { countryId, cityId } = params
+  const { countryId, cityId } = useParams({ strict: false })
   const routerState = useRouterState()
   const currentPath = routerState.location.pathname
 
   // Fetch all countries and cities
   const countries = useQuery(api.functions.country.getMany, {}) ?? []
-  const cities = useQuery(api.functions.city.getMany, {}) ?? []
+  const cities = useQuery(api.functions.city.getMany, {})
 
   // Track which countries are expanded
   const [expandedCountries, setExpandedCountries] = React.useState<Set<string>>(() => {
@@ -80,8 +79,8 @@ export function AdminSidebar({ ...props }: React.ComponentProps<typeof Sidebar>)
 
   // Group cities by country
   const citiesByCountry = React.useMemo(() => {
-    const map = new Map<string, typeof cities>()
-    for (const city of cities) {
+    const map = new Map<string, NonNullable<typeof cities>>()
+    for (const city of cities ?? []) {
       const existing = map.get(city.countryId) ?? []
       map.set(city.countryId, [...existing, city])
     }

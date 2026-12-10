@@ -1,7 +1,6 @@
-import { R2, type R2Callbacks } from "@convex-dev/r2";
+import { R2 } from "@convex-dev/r2";
 import { v } from "convex/values";
 import { components, internal } from "../_generated/api";
-import type { DataModel } from "../_generated/dataModel";
 import {
 	action,
 	internalMutation,
@@ -10,6 +9,8 @@ import {
 } from "../_generated/server";
 import schema from "../schema";
 import { requireAuth } from "./auth";
+import type { R2Callbacks } from "@convex-dev/r2";
+import type { DataModel } from "../_generated/dataModel";
 
 export const r2 = new R2(components.r2);
 const callbacks: R2Callbacks = internal.functions.image;
@@ -129,12 +130,12 @@ export const update = mutation({
 	handler: async (ctx, args) => {
 		await requireAuth(ctx);
 		const { _id, _creationTime, ...updates } = args.image;
-		const image = await ctx.db.get(_id);
+		const image = await ctx.db.get("image", _id);
 		if (!image) {
 			throw new Error("Image not found");
 		}
 
-		await ctx.db.patch(_id, {
+		await ctx.db.patch("image", _id, {
 			...updates,
 		});
 
@@ -143,13 +144,13 @@ export const update = mutation({
 			typeof updates.dateTime === "number" &&
 			updates.location?.imageType === "place"
 		) {
-			const place = await ctx.db.get(updates.location.locationId);
+			const place = await ctx.db.get("place", updates.location.locationId);
 			if (place) {
 				const shouldUpdate =
 					place.lastVisitedAt === undefined ||
 					updates.dateTime > place.lastVisitedAt;
 				if (shouldUpdate) {
-					await ctx.db.patch(place._id, {
+					await ctx.db.patch("place", place._id, {
 						lastVisitedAt: updates.dateTime,
 					});
 				}
@@ -255,7 +256,7 @@ export const getOne = query({
 		id: v.id("image"),
 	},
 	handler: async (ctx, args) => {
-		const image = await ctx.db.get(args.id);
+		const image = await ctx.db.get("image", args.id);
 		if (!image) {
 			return null;
 		}
@@ -296,11 +297,11 @@ export const remove = mutation({
 	returns: v.null(),
 	handler: async (ctx, args) => {
 		await requireAuth(ctx);
-		const image = await ctx.db.get(args.id);
+		const image = await ctx.db.get("image", args.id);
 		if (!image) {
 			throw new Error("Image not found");
 		}
-		await ctx.db.delete(args.id);
+		await ctx.db.delete("image", args.id);
 		return null;
 	},
 });
@@ -309,6 +310,7 @@ export const remove = mutation({
 // case, not required). When running the example app, you can run `npx convex run
 // example:store` (or run it in the dashboard) to insert an image this way.
 export const generateAndStoreRandomImage = action({
+	args: {},
 	handler: async (ctx) => {
 		// Download a random image from picsum.photos
 		const url = "https://picsum.photos/200/300";

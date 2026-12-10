@@ -12,10 +12,10 @@ After the initial setup (<2 minutes) you'll have a working full-stack app using:
 
 ## Get started
 
-1. Clone this repository and install dependencies:
+1. Clone this repository and install dependencies with pnpm 12:
 
    ```bash
-   npm install
+   pnpm install
    ```
 
 2. Set up your environment variables:
@@ -34,7 +34,7 @@ After the initial setup (<2 minutes) you'll have a working full-stack app using:
 4. Configure Convex:
 
    ```bash
-   npx convex dev
+   pnpm exec convex dev
    ```
 
    This will:
@@ -45,7 +45,7 @@ After the initial setup (<2 minutes) you'll have a working full-stack app using:
    Then set your WorkOS Client ID in Convex:
 
    ```bash
-   npx convex env set WORKOS_CLIENT_ID <your_client_id>
+   pnpm exec convex env set WORKOS_CLIENT_ID <your_client_id>
    ```
 
    This allows Convex to validate JWT tokens from WorkOS
@@ -53,7 +53,7 @@ After the initial setup (<2 minutes) you'll have a working full-stack app using:
 5. Run the development server:
 
    ```bash
-   npm run dev
+   pnpm dev
    ```
 
    This starts both the Vite dev server (TanStack Start frontend) and Convex backend in parallel

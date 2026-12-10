@@ -45,12 +45,12 @@ export const update = mutation({
 	handler: async (ctx, args) => {
 		await requireAuth(ctx);
 		const { _id, _creationTime, ...updates } = args.route;
-		const route = await ctx.db.get(_id);
+		const route = await ctx.db.get("route", _id);
 		if (!route) {
 			throw new Error("Route not found");
 		}
 
-		return await ctx.db.patch(_id, {
+		return await ctx.db.patch("route", _id, {
 			...updates,
 		});
 	},
@@ -66,11 +66,11 @@ export const remove = mutation({
 	returns: v.null(),
 	handler: async (ctx, args) => {
 		await requireAuth(ctx);
-		const route = await ctx.db.get(args.id);
+		const route = await ctx.db.get("route", args.id);
 		if (!route) {
 			throw new Error("Route not found");
 		}
-		await ctx.db.delete(args.id);
+		await ctx.db.delete("route", args.id);
 		return null;
 	},
 });
@@ -84,7 +84,7 @@ export const getOne = query({
 	},
 	returns: v.union(routeValidator, v.null()),
 	handler: async (ctx, args) => {
-		return await ctx.db.get(args.id);
+		return await ctx.db.get("route", args.id);
 	},
 });
 

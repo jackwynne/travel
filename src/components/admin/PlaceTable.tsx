@@ -22,9 +22,9 @@ import {
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 import { api } from "../../../convex/_generated/api";
-import type { Doc, Id } from "../../../convex/_generated/dataModel";
 import { PlaceForm } from "./PlaceForm";
 import { PlaceImageUploadForm } from "./PlaceImageUploadForm";
+import type { Doc, Id } from "../../../convex/_generated/dataModel";
 
 interface PlaceTableProps {
 	cityId: Id<"city">;
@@ -170,8 +170,8 @@ export function PlaceTable({ cityId, countryId }: PlaceTableProps) {
 												to="/admin/country/$countryId/city/$cityId/place/$placeId"
 												params={{
 													countryId,
-													cityId: cityId as string,
-													placeId: place._id as string,
+													cityId: cityId,
+													placeId: place._id,
 												}}
 												className={cn(
 													buttonVariants({ variant: "ghost", size: "icon-sm" }),

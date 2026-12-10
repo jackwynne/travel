@@ -3,7 +3,7 @@ import type { Infer } from "convex/values";
 
 type Category = Infer<typeof schema.tables.place.validator.fields.category>;
 
-const categoryLabels: Record<Category, string> = {
+const categoryLabels: Partial<Record<Category, string>> = {
 	"gallery+museum": "Gallery & Museum",
 	park: "Park",
 	restaurant: "Restaurant",
@@ -20,8 +20,8 @@ export function getCategoryLabel(category: Category): string {
 	return categoryLabels[category] ?? category;
 }
 
-export function getAllCategories(): { value: Category; label: string }[] {
-	return (Object.entries(categoryLabels) as [Category, string][]).map(
+export function getAllCategories(): Array<{ value: Category; label: string }> {
+	return (Object.entries(categoryLabels) as Array<[Category, string]>).map(
 		([value, label]) => ({
 			value,
 			label,

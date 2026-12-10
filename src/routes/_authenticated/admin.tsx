@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, Link, useMatches } from "@tanstack/react-router";
+import { Link, Outlet, createFileRoute, useMatches } from "@tanstack/react-router";
 import { AdminSidebar } from "@/components/admin";
 import {
 	Breadcrumb,
@@ -36,7 +36,7 @@ function AdminLayout() {
 	let pageContext: AdminPageContext | null = null;
 	for (let i = matches.length - 1; i >= 0; i--) {
 		const match = matches[i];
-		if (match.context && 'adminPage' in match.context) {
+		if ('adminPage' in match.context) {
 			pageContext = match.context.adminPage as AdminPageContext;
 			break;
 		}

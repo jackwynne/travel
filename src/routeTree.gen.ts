@@ -9,39 +9,43 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ConcertsRouteImport } from './routes/concerts'
-import { Route as CallbackRouteImport } from './routes/callback'
-import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as OptionsIndexOriginalRouteImport } from './routes/options/index-original'
-import { Route as OptionsIndexOption6RouteImport } from './routes/options/index-option-6'
-import { Route as OptionsIndexOption5bRouteImport } from './routes/options/index-option-5b'
-import { Route as OptionsIndexOption5RouteImport } from './routes/options/index-option-5'
-import { Route as OptionsIndexOption4RouteImport } from './routes/options/index-option-4'
-import { Route as OptionsIndexOption3RouteImport } from './routes/options/index-option-3'
-import { Route as OptionsIndexOption2RouteImport } from './routes/options/index-option-2'
-import { Route as OptionsIndexOption1bRouteImport } from './routes/options/index-option-1b'
-import { Route as OptionsIndexOption1RouteImport } from './routes/options/index-option-1'
-import { Route as CountryCountryIdRouteImport } from './routes/country.$countryId'
-import { Route as AuthenticatedAuthenticatedRouteImport } from './routes/_authenticated/authenticated'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as CallbackRouteImport } from './routes/callback'
+import { Route as ConcertsRouteImport } from './routes/concerts'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedAuthenticatedRouteImport } from './routes/_authenticated/authenticated'
+import { Route as CountryCountryIdRouteImport } from './routes/country.$countryId'
+import { Route as OptionsIndexOption1RouteImport } from './routes/options/index-option-1'
+import { Route as OptionsIndexOption1bRouteImport } from './routes/options/index-option-1b'
+import { Route as OptionsIndexOption2RouteImport } from './routes/options/index-option-2'
+import { Route as OptionsIndexOption3RouteImport } from './routes/options/index-option-3'
+import { Route as OptionsIndexOption4RouteImport } from './routes/options/index-option-4'
+import { Route as OptionsIndexOption5RouteImport } from './routes/options/index-option-5'
+import { Route as OptionsIndexOption5bRouteImport } from './routes/options/index-option-5b'
+import { Route as OptionsIndexOption6RouteImport } from './routes/options/index-option-6'
+import { Route as OptionsIndexOriginalRouteImport } from './routes/options/index-original'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
-import { Route as AuthenticatedAdminFeaturedRouteImport } from './routes/_authenticated/admin/featured'
-import { Route as AuthenticatedAdminCountriesRouteImport } from './routes/_authenticated/admin/countries'
-import { Route as AuthenticatedAdminConcertsRouteImport } from './routes/_authenticated/admin/concerts'
 import { Route as AuthenticatedAdminColoursRouteImport } from './routes/_authenticated/admin/colours'
-import { Route as CountryCountryIdCityCityIdRouteImport } from './routes/country.$countryId.city.$cityId'
-import { Route as AuthenticatedAdminCountryCountryIdRouteImport } from './routes/_authenticated/admin/country.$countryId'
+import { Route as AuthenticatedAdminConcertsRouteImport } from './routes/_authenticated/admin/concerts'
+import { Route as AuthenticatedAdminCountriesRouteImport } from './routes/_authenticated/admin/countries'
+import { Route as AuthenticatedAdminFeaturedRouteImport } from './routes/_authenticated/admin/featured'
 import { Route as AuthenticatedAdminConcertsConcertIdRouteImport } from './routes/_authenticated/admin/concerts.$concertId'
+import { Route as AuthenticatedAdminCountryCountryIdRouteImport } from './routes/_authenticated/admin/country.$countryId'
+import { Route as CountryCountryIdCityCityIdRouteImport } from './routes/country.$countryId.city.$cityId'
 import { Route as AuthenticatedAdminCountryCountryIdIndexRouteImport } from './routes/_authenticated/admin/country.$countryId/index'
 import { Route as AuthenticatedAdminCountryCountryIdCityCityIdRouteImport } from './routes/_authenticated/admin/country.$countryId/city.$cityId'
 import { Route as AuthenticatedAdminCountryCountryIdCityCityIdIndexRouteImport } from './routes/_authenticated/admin/country.$countryId/city.$cityId/index'
 import { Route as AuthenticatedAdminCountryCountryIdCityCityIdPlacePlaceIdRouteImport } from './routes/_authenticated/admin/country.$countryId/city.$cityId/place.$placeId'
 import { Route as AuthenticatedAdminCountryCountryIdCityCityIdPlacePlaceIdIndexRouteImport } from './routes/_authenticated/admin/country.$countryId/city.$cityId/place.$placeId/index'
 
-const ConcertsRoute = ConcertsRouteImport.update({
-  id: '/concerts',
-  path: '/concerts',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CallbackRoute = CallbackRouteImport.update({
@@ -49,64 +53,15 @@ const CallbackRoute = CallbackRouteImport.update({
   path: '/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRoute = AuthenticatedRouteImport.update({
-  id: '/_authenticated',
+const ConcertsRoute = ConcertsRouteImport.update({
+  id: '/concerts',
+  path: '/concerts',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OptionsIndexOriginalRoute = OptionsIndexOriginalRouteImport.update({
-  id: '/options/index-original',
-  path: '/options/index-original',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OptionsIndexOption6Route = OptionsIndexOption6RouteImport.update({
-  id: '/options/index-option-6',
-  path: '/options/index-option-6',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OptionsIndexOption5bRoute = OptionsIndexOption5bRouteImport.update({
-  id: '/options/index-option-5b',
-  path: '/options/index-option-5b',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OptionsIndexOption5Route = OptionsIndexOption5RouteImport.update({
-  id: '/options/index-option-5',
-  path: '/options/index-option-5',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OptionsIndexOption4Route = OptionsIndexOption4RouteImport.update({
-  id: '/options/index-option-4',
-  path: '/options/index-option-4',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OptionsIndexOption3Route = OptionsIndexOption3RouteImport.update({
-  id: '/options/index-option-3',
-  path: '/options/index-option-3',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OptionsIndexOption2Route = OptionsIndexOption2RouteImport.update({
-  id: '/options/index-option-2',
-  path: '/options/index-option-2',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OptionsIndexOption1bRoute = OptionsIndexOption1bRouteImport.update({
-  id: '/options/index-option-1b',
-  path: '/options/index-option-1b',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OptionsIndexOption1Route = OptionsIndexOption1RouteImport.update({
-  id: '/options/index-option-1',
-  path: '/options/index-option-1',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CountryCountryIdRoute = CountryCountryIdRouteImport.update({
-  id: '/country/$countryId',
-  path: '/country/$countryId',
-  getParentRoute: () => rootRouteImport,
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedAuthenticatedRoute =
   AuthenticatedAuthenticatedRouteImport.update({
@@ -114,26 +69,65 @@ const AuthenticatedAuthenticatedRoute =
     path: '/authenticated',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
-const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => AuthenticatedRoute,
+const CountryCountryIdRoute = CountryCountryIdRouteImport.update({
+  id: '/country/$countryId',
+  path: '/country/$countryId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OptionsIndexOption1Route = OptionsIndexOption1RouteImport.update({
+  id: '/options/index-option-1',
+  path: '/options/index-option-1',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OptionsIndexOption1bRoute = OptionsIndexOption1bRouteImport.update({
+  id: '/options/index-option-1b',
+  path: '/options/index-option-1b',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OptionsIndexOption2Route = OptionsIndexOption2RouteImport.update({
+  id: '/options/index-option-2',
+  path: '/options/index-option-2',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OptionsIndexOption3Route = OptionsIndexOption3RouteImport.update({
+  id: '/options/index-option-3',
+  path: '/options/index-option-3',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OptionsIndexOption4Route = OptionsIndexOption4RouteImport.update({
+  id: '/options/index-option-4',
+  path: '/options/index-option-4',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OptionsIndexOption5Route = OptionsIndexOption5RouteImport.update({
+  id: '/options/index-option-5',
+  path: '/options/index-option-5',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OptionsIndexOption5bRoute = OptionsIndexOption5bRouteImport.update({
+  id: '/options/index-option-5b',
+  path: '/options/index-option-5b',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OptionsIndexOption6Route = OptionsIndexOption6RouteImport.update({
+  id: '/options/index-option-6',
+  path: '/options/index-option-6',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OptionsIndexOriginalRoute = OptionsIndexOriginalRouteImport.update({
+  id: '/options/index-original',
+  path: '/options/index-original',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
-const AuthenticatedAdminFeaturedRoute =
-  AuthenticatedAdminFeaturedRouteImport.update({
-    id: '/featured',
-    path: '/featured',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminCountriesRoute =
-  AuthenticatedAdminCountriesRouteImport.update({
-    id: '/countries',
-    path: '/countries',
+const AuthenticatedAdminColoursRoute =
+  AuthenticatedAdminColoursRouteImport.update({
+    id: '/colours',
+    path: '/colours',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminConcertsRoute =
@@ -142,22 +136,16 @@ const AuthenticatedAdminConcertsRoute =
     path: '/concerts',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const AuthenticatedAdminColoursRoute =
-  AuthenticatedAdminColoursRouteImport.update({
-    id: '/colours',
-    path: '/colours',
+const AuthenticatedAdminCountriesRoute =
+  AuthenticatedAdminCountriesRouteImport.update({
+    id: '/countries',
+    path: '/countries',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const CountryCountryIdCityCityIdRoute =
-  CountryCountryIdCityCityIdRouteImport.update({
-    id: '/city/$cityId',
-    path: '/city/$cityId',
-    getParentRoute: () => CountryCountryIdRoute,
-  } as any)
-const AuthenticatedAdminCountryCountryIdRoute =
-  AuthenticatedAdminCountryCountryIdRouteImport.update({
-    id: '/country/$countryId',
-    path: '/country/$countryId',
+const AuthenticatedAdminFeaturedRoute =
+  AuthenticatedAdminFeaturedRouteImport.update({
+    id: '/featured',
+    path: '/featured',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminConcertsConcertIdRoute =
@@ -165,6 +153,18 @@ const AuthenticatedAdminConcertsConcertIdRoute =
     id: '/$concertId',
     path: '/$concertId',
     getParentRoute: () => AuthenticatedAdminConcertsRoute,
+  } as any)
+const AuthenticatedAdminCountryCountryIdRoute =
+  AuthenticatedAdminCountryCountryIdRouteImport.update({
+    id: '/country/$countryId',
+    path: '/country/$countryId',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const CountryCountryIdCityCityIdRoute =
+  CountryCountryIdCityCityIdRouteImport.update({
+    id: '/city/$cityId',
+    path: '/city/$cityId',
+    getParentRoute: () => CountryCountryIdRoute,
   } as any)
 const AuthenticatedAdminCountryCountryIdIndexRoute =
   AuthenticatedAdminCountryCountryIdIndexRouteImport.update({
@@ -397,11 +397,18 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/concerts': {
-      id: '/concerts'
-      path: '/concerts'
-      fullPath: '/concerts'
-      preLoaderRoute: typeof ConcertsRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/callback': {
@@ -411,74 +418,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated': {
-      id: '/_authenticated'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof AuthenticatedRouteImport
+    '/concerts': {
+      id: '/concerts'
+      path: '/concerts'
+      fullPath: '/concerts'
+      preLoaderRoute: typeof ConcertsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRoute
     }
-    '/options/index-original': {
-      id: '/options/index-original'
-      path: '/options/index-original'
-      fullPath: '/options/index-original'
-      preLoaderRoute: typeof OptionsIndexOriginalRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_authenticated/authenticated': {
+      id: '/_authenticated/authenticated'
+      path: '/authenticated'
+      fullPath: '/authenticated'
+      preLoaderRoute: typeof AuthenticatedAuthenticatedRouteImport
+      parentRoute: typeof AuthenticatedRoute
     }
-    '/options/index-option-6': {
-      id: '/options/index-option-6'
-      path: '/options/index-option-6'
-      fullPath: '/options/index-option-6'
-      preLoaderRoute: typeof OptionsIndexOption6RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/options/index-option-5b': {
-      id: '/options/index-option-5b'
-      path: '/options/index-option-5b'
-      fullPath: '/options/index-option-5b'
-      preLoaderRoute: typeof OptionsIndexOption5bRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/options/index-option-5': {
-      id: '/options/index-option-5'
-      path: '/options/index-option-5'
-      fullPath: '/options/index-option-5'
-      preLoaderRoute: typeof OptionsIndexOption5RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/options/index-option-4': {
-      id: '/options/index-option-4'
-      path: '/options/index-option-4'
-      fullPath: '/options/index-option-4'
-      preLoaderRoute: typeof OptionsIndexOption4RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/options/index-option-3': {
-      id: '/options/index-option-3'
-      path: '/options/index-option-3'
-      fullPath: '/options/index-option-3'
-      preLoaderRoute: typeof OptionsIndexOption3RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/options/index-option-2': {
-      id: '/options/index-option-2'
-      path: '/options/index-option-2'
-      fullPath: '/options/index-option-2'
-      preLoaderRoute: typeof OptionsIndexOption2RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/options/index-option-1b': {
-      id: '/options/index-option-1b'
-      path: '/options/index-option-1b'
-      fullPath: '/options/index-option-1b'
-      preLoaderRoute: typeof OptionsIndexOption1bRouteImport
+    '/country/$countryId': {
+      id: '/country/$countryId'
+      path: '/country/$countryId'
+      fullPath: '/country/$countryId'
+      preLoaderRoute: typeof CountryCountryIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/options/index-option-1': {
@@ -488,53 +453,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OptionsIndexOption1RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/country/$countryId': {
-      id: '/country/$countryId'
-      path: '/country/$countryId'
-      fullPath: '/country/$countryId'
-      preLoaderRoute: typeof CountryCountryIdRouteImport
+    '/options/index-option-1b': {
+      id: '/options/index-option-1b'
+      path: '/options/index-option-1b'
+      fullPath: '/options/index-option-1b'
+      preLoaderRoute: typeof OptionsIndexOption1bRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/authenticated': {
-      id: '/_authenticated/authenticated'
-      path: '/authenticated'
-      fullPath: '/authenticated'
-      preLoaderRoute: typeof AuthenticatedAuthenticatedRouteImport
-      parentRoute: typeof AuthenticatedRoute
+    '/options/index-option-2': {
+      id: '/options/index-option-2'
+      path: '/options/index-option-2'
+      fullPath: '/options/index-option-2'
+      preLoaderRoute: typeof OptionsIndexOption2RouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/admin': {
-      id: '/_authenticated/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AuthenticatedAdminRouteImport
-      parentRoute: typeof AuthenticatedRoute
+    '/options/index-option-3': {
+      id: '/options/index-option-3'
+      path: '/options/index-option-3'
+      fullPath: '/options/index-option-3'
+      preLoaderRoute: typeof OptionsIndexOption3RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/options/index-option-4': {
+      id: '/options/index-option-4'
+      path: '/options/index-option-4'
+      fullPath: '/options/index-option-4'
+      preLoaderRoute: typeof OptionsIndexOption4RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/options/index-option-5': {
+      id: '/options/index-option-5'
+      path: '/options/index-option-5'
+      fullPath: '/options/index-option-5'
+      preLoaderRoute: typeof OptionsIndexOption5RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/options/index-option-5b': {
+      id: '/options/index-option-5b'
+      path: '/options/index-option-5b'
+      fullPath: '/options/index-option-5b'
+      preLoaderRoute: typeof OptionsIndexOption5bRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/options/index-option-6': {
+      id: '/options/index-option-6'
+      path: '/options/index-option-6'
+      fullPath: '/options/index-option-6'
+      preLoaderRoute: typeof OptionsIndexOption6RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/options/index-original': {
+      id: '/options/index-original'
+      path: '/options/index-original'
+      fullPath: '/options/index-original'
+      preLoaderRoute: typeof OptionsIndexOriginalRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/featured': {
-      id: '/_authenticated/admin/featured'
-      path: '/featured'
-      fullPath: '/admin/featured'
-      preLoaderRoute: typeof AuthenticatedAdminFeaturedRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/countries': {
-      id: '/_authenticated/admin/countries'
-      path: '/countries'
-      fullPath: '/admin/countries'
-      preLoaderRoute: typeof AuthenticatedAdminCountriesRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/concerts': {
-      id: '/_authenticated/admin/concerts'
-      path: '/concerts'
-      fullPath: '/admin/concerts'
-      preLoaderRoute: typeof AuthenticatedAdminConcertsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/colours': {
@@ -544,18 +523,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminColoursRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/country/$countryId/city/$cityId': {
-      id: '/country/$countryId/city/$cityId'
-      path: '/city/$cityId'
-      fullPath: '/country/$countryId/city/$cityId'
-      preLoaderRoute: typeof CountryCountryIdCityCityIdRouteImport
-      parentRoute: typeof CountryCountryIdRoute
+    '/_authenticated/admin/concerts': {
+      id: '/_authenticated/admin/concerts'
+      path: '/concerts'
+      fullPath: '/admin/concerts'
+      preLoaderRoute: typeof AuthenticatedAdminConcertsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/_authenticated/admin/country/$countryId': {
-      id: '/_authenticated/admin/country/$countryId'
-      path: '/country/$countryId'
-      fullPath: '/admin/country/$countryId'
-      preLoaderRoute: typeof AuthenticatedAdminCountryCountryIdRouteImport
+    '/_authenticated/admin/countries': {
+      id: '/_authenticated/admin/countries'
+      path: '/countries'
+      fullPath: '/admin/countries'
+      preLoaderRoute: typeof AuthenticatedAdminCountriesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/featured': {
+      id: '/_authenticated/admin/featured'
+      path: '/featured'
+      fullPath: '/admin/featured'
+      preLoaderRoute: typeof AuthenticatedAdminFeaturedRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/concerts/$concertId': {
@@ -564,6 +550,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/concerts/$concertId'
       preLoaderRoute: typeof AuthenticatedAdminConcertsConcertIdRouteImport
       parentRoute: typeof AuthenticatedAdminConcertsRoute
+    }
+    '/_authenticated/admin/country/$countryId': {
+      id: '/_authenticated/admin/country/$countryId'
+      path: '/country/$countryId'
+      fullPath: '/admin/country/$countryId'
+      preLoaderRoute: typeof AuthenticatedAdminCountryCountryIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/country/$countryId/city/$cityId': {
+      id: '/country/$countryId/city/$cityId'
+      path: '/city/$cityId'
+      fullPath: '/country/$countryId/city/$cityId'
+      preLoaderRoute: typeof CountryCountryIdCityCityIdRouteImport
+      parentRoute: typeof CountryCountryIdRoute
     }
     '/_authenticated/admin/country/$countryId/': {
       id: '/_authenticated/admin/country/$countryId/'

@@ -19,26 +19,8 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import { api } from "../../../convex/_generated/api";
-import type { Id } from "../../../convex/_generated/dataModel";
 import { ImageEditForm } from "./ImageEditForm";
-
-type ImageWithUrl = {
-	_id: Id<"image">;
-	_creationTime: number;
-	bucket: string;
-	key: string;
-	dateTime?: number;
-	lat?: number;
-	lng?: number;
-	description?: string;
-	iconImage?: string;
-	featured?: boolean;
-	location?: {
-		imageType: "place" | "city";
-		locationId: Id<"place"> | Id<"city">;
-	};
-	url: string | null;
-};
+import type { ImageWithUrl } from "./ImageEditForm";
 
 export function FeaturedImagesTable() {
 	const images = useQuery(api.functions.image.getFeatured, {});

@@ -5,12 +5,11 @@ import { AuthKitProvider } from '@workos/authkit-tanstack-react-start/client';
 import { ConvexProvider } from 'convex/react';
 import interCssUrl from '@fontsource-variable/inter/index.css?url';
 import appCssUrl from '../app.css?url';
+import { ThemeProvider } from '../hooks/theme-provider';
 import type { QueryClient } from '@tanstack/react-query';
-import type { ReactNode } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import type { ConvexReactClient } from 'convex/react';
 import type { ConvexQueryClient } from '@convex-dev/react-query';
-import { ThemeProvider } from '../hooks/theme-provider';
-import type { ReactElement } from 'react';
 
 const fetchWorkosAuth = createServerFn({ method: 'GET' }).handler(async () => {
   const auth = await getAuth();
@@ -51,8 +50,7 @@ export const Route = createRootRouteWithContext<{
   beforeLoad: async (ctx) => {
     const { userId, token } = await fetchWorkosAuth();
 
-    // During SSR only (the only time serverHttpClient exists),
-    // set the Clerk auth token to make HTTP queries with.
+    // Authenticate Convex HTTP queries during server rendering.
     if (token) {
       ctx.context.convexQueryClient.serverHttpClient?.setAuth(token);
     }

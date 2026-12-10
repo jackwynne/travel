@@ -18,10 +18,30 @@
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "convex/react";
 import { useEffect, useState } from "react";
-import { api } from "../../../convex/_generated/api";
-import type { Id } from "../../../convex/_generated/dataModel";
-import { PlaceCard, PlaceCardSkeleton } from "@/components/PlaceCard";
-import { Button } from "@/components/ui/button";
+import Autoplay from "embla-carousel-autoplay";
+import {
+	ArrowRight,
+	Building2,
+	Camera,
+	ChevronRight,
+	Compass,
+	Globe,
+	Map as MapIcon,
+	MapPin,
+	Plane,
+	Settings,
+	TrendingUp,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Skeleton } from "@/components/ui/skeleton";
+import {
+	Map,
+	MapControls,
+	MapMarker,
+	MarkerContent,
+	MarkerTooltip,
+	useMap,
+} from "@/components/ui/map";
 import {
 	Carousel,
 	CarouselContent,
@@ -29,32 +49,12 @@ import {
 	CarouselNext,
 	CarouselPrevious,
 } from "@/components/ui/carousel";
-import Autoplay from "embla-carousel-autoplay";
-import {
-	Map,
-	MapMarker,
-	MarkerContent,
-	MarkerTooltip,
-	MapControls,
-	useMap,
-} from "@/components/ui/map";
-import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
-import {
-	ArrowRight,
-	Globe,
-	MapPin,
-	Plane,
-	ChevronRight,
-	Settings,
-	Camera,
-	Building2,
-	Map as MapIcon,
-	Compass,
-	TrendingUp,
-} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { PlaceCard, PlaceCardSkeleton } from "@/components/PlaceCard";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { OptionsFloatingNav } from "@/components/OptionsFloatingNav";
+import { api } from "../../../convex/_generated/api";
+import type { Id } from "../../../convex/_generated/dataModel";
 
 export const Route = createFileRoute("/options/index-option-4")({
 	component: Home,
@@ -236,7 +236,7 @@ function BentoDashboard() {
 										{image.description}
 									</p>
 								)}
-								{image?.countryId && image?.cityId && (
+								{image?.countryId && image.cityId && (
 									<Link
 										to="/country/$countryId/city/$cityId"
 										params={{ countryId: image.countryId, cityId: image.cityId }}

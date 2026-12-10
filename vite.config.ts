@@ -1,5 +1,4 @@
 import { defineConfig } from 'vite';
-import tsConfigPaths from 'vite-tsconfig-paths';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import viteReact from '@vitejs/plugin-react';
 import * as dotenv from 'dotenv';
@@ -15,13 +14,11 @@ export default defineConfig({
     port: 3000,
   },
   worker: { format: 'es' },
+  resolve: { tsconfigPaths: true },
   optimizeDeps: {
     exclude: ["@jsquash/avif", "@jsquash/jpeg", "@jsquash/png", "@jsquash/resize"]
   },
   plugins: [
-    tsConfigPaths({
-      projects: ['./tsconfig.json'],
-    }),
     tanstackStart(),
     nitro(),
     viteReact(),

@@ -3,8 +3,8 @@
 import * as React from "react"
 import { OTPInput, OTPInputContext } from "input-otp"
 
-import { cn } from "@/lib/utils"
 import { MinusIcon } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 function InputOTP({
   className,
@@ -47,8 +47,10 @@ function InputOTPSlot({
 }: React.ComponentProps<"div"> & {
   index: number
 }) {
-  const inputOTPContext = React.useContext(OTPInputContext)
-  const { char, hasFakeCaret, isActive } = inputOTPContext?.slots[index] ?? {}
+  const context = React.useContext(OTPInputContext)
+  // The package's default context is empty outside an OTP input.
+  const slot = Object.hasOwn(context, "slots") ? context.slots[index] : undefined
+  const { char, hasFakeCaret, isActive } = slot ?? {}
 
   return (
     <div

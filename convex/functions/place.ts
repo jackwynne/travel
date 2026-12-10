@@ -49,12 +49,12 @@ export const update = mutation({
 	handler: async (ctx, args) => {
 		await requireAuth(ctx);
 		const { _id, _creationTime, ...updates } = args.place;
-		const place = await ctx.db.get(_id);
+		const place = await ctx.db.get("place", _id);
 		if (!place) {
 			throw new Error("Place not found");
 		}
 
-		return await ctx.db.patch(_id, {
+		return await ctx.db.patch("place", _id, {
 			...updates,
 		});
 	},
@@ -70,11 +70,11 @@ export const remove = mutation({
 	returns: v.null(),
 	handler: async (ctx, args) => {
 		await requireAuth(ctx);
-		const place = await ctx.db.get(args.id);
+		const place = await ctx.db.get("place", args.id);
 		if (!place) {
 			throw new Error("Place not found");
 		}
-		await ctx.db.delete(args.id);
+		await ctx.db.delete("place", args.id);
 		return null;
 	},
 });
@@ -88,7 +88,7 @@ export const getOne = query({
 	},
 	returns: v.union(placeValidator, v.null()),
 	handler: async (ctx, args) => {
-		return await ctx.db.get(args.id);
+		return await ctx.db.get("place", args.id);
 	},
 });
 
@@ -149,12 +149,12 @@ export const copyFromImage = mutation({
 	returns: v.null(),
 	handler: async (ctx, args) => {
 		await requireAuth(ctx);
-		const place = await ctx.db.get(args.placeId);
+		const place = await ctx.db.get("place", args.placeId);
 		if (!place) {
 			throw new Error("Place not found");
 		}
 
-		const image = await ctx.db.get(args.imageId);
+		const image = await ctx.db.get("image", args.imageId);
 		if (!image) {
 			throw new Error("Image not found");
 		}
@@ -179,7 +179,7 @@ export const copyFromImage = mutation({
 		}
 
 		if (Object.keys(updates).length > 0) {
-			await ctx.db.patch(args.placeId, updates);
+			await ctx.db.patch("place", args.placeId, updates);
 		}
 
 		return null;

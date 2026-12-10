@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "convex/react";
 import { ConcertImageTable } from "@/components/admin/ConcertImageTable";
-import type { AdminPageContext } from "../admin";
 import { getConvexHttpClient } from "@/lib/convex-http";
 import { api } from "../../../../convex/_generated/api";
+import type { AdminPageContext } from "../admin";
 import type { Id } from "../../../../convex/_generated/dataModel";
 
 export const Route = createFileRoute(
@@ -16,7 +16,7 @@ export const Route = createFileRoute(
 		});
 		const place = concert
 			? await client.query(api.functions.place.getOne, {
-					id: concert.placeId as Id<"place">,
+					id: concert.placeId,
 				})
 			: null;
 
@@ -43,7 +43,7 @@ type SetlistItem =
 			title: string;
 	  };
 
-const setlistTypeMap: Record<string, "piece" | "section" | "interval"> = {
+const setlistTypeMap: Partial<Record<string, "piece" | "section" | "interval">> = {
 	piece: "piece",
 	song: "piece",
 	track: "piece",
@@ -67,7 +67,9 @@ const normalizeSetlistItem = (item: SetlistItem) => {
 	const prefixMatch = /^([A-Za-z]+)\s*:\s*(.*)$/.exec(trimmed);
 	if (prefixMatch) {
 		const prefix = prefixMatch[1].toLowerCase();
-		const mappedType = setlistTypeMap[prefix];
+		const mappedType = Object.hasOwn(setlistTypeMap, prefix)
+			? setlistTypeMap[prefix]
+			: undefined;
 		if (mappedType) {
 			const rawTitle = prefixMatch[2].trim();
 			let title = rawTitle || prefixMatch[1];
@@ -109,7 +111,7 @@ function AdminConcertImagesPage() {
 	});
 	const place = useQuery(
 		api.functions.place.getOne,
-		concert ? { id: concert.placeId as Id<"place"> } : "skip",
+		concert ? { id: concert.placeId } : "skip",
 	);
 
 	if (concert === undefined) {

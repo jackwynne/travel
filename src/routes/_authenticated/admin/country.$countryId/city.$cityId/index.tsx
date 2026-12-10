@@ -3,10 +3,10 @@ import { useQuery } from "convex/react";
 import { CityImageTable } from "@/components/admin/CityImageTable";
 import { PlaceTable } from "@/components/admin/PlaceTable";
 import { RouteTable } from "@/components/admin/RouteTable";
+import { getConvexHttpClient } from "@/lib/convex-http";
 import { api } from "../../../../../../convex/_generated/api";
 import type { Id } from "../../../../../../convex/_generated/dataModel";
 import type { AdminPageContext } from "../../../admin";
-import { getConvexHttpClient } from "@/lib/convex-http";
 
 export const Route = createFileRoute("/_authenticated/admin/country/$countryId/city/$cityId/")(
 	{

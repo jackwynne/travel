@@ -18,34 +18,34 @@
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "convex/react";
 import { useEffect, useRef, useState } from "react";
-import { api } from "../../../convex/_generated/api";
-import type { Id } from "../../../convex/_generated/dataModel";
-import { PlaceCard, PlaceCardSkeleton } from "@/components/PlaceCard";
-import { Button } from "@/components/ui/button";
+import {
+	ArrowRight,
+	ArrowUpRight,
+	ChevronLeft,
+	ChevronRight,
+	Compass,
+	Globe,
+	MapPin,
+	Navigation,
+	Plane,
+	Settings,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
 	Map,
+	MapControls,
 	MapMarker,
 	MarkerContent,
 	MarkerTooltip,
-	MapControls,
 	useMap,
 } from "@/components/ui/map";
-import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
-import {
-	ArrowRight,
-	Globe,
-	MapPin,
-	Plane,
-	ChevronRight,
-	Settings,
-	ArrowUpRight,
-	Compass,
-	Navigation,
-	ChevronLeft,
-} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { PlaceCard, PlaceCardSkeleton } from "@/components/PlaceCard";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { OptionsFloatingNav } from "@/components/OptionsFloatingNav";
+import { api } from "../../../convex/_generated/api";
+import type { Id } from "../../../convex/_generated/dataModel";
 
 export const Route = createFileRoute("/options/index-option-6")({
 	component: Home,
@@ -290,7 +290,7 @@ function HeroMapSection() {
 						<div className="w-[340px] md:w-[400px] rounded-lg overflow-hidden shadow-2xl bg-background border border-border/50">
 							{/* Image strip */}
 							<div className="relative h-40 overflow-hidden">
-								{featuredImages?.map((img, i) => (
+								{featuredImages.map((img, i) => (
 									<img
 										key={img._id}
 										src={img.url}
@@ -344,7 +344,7 @@ function HeroMapSection() {
 									)}
 									{/* Dots */}
 									<div className="flex gap-1.5">
-										{featuredImages?.map((_, i) => (
+										{featuredImages.map((_, i) => (
 											<button
 												key={i}
 												type="button"

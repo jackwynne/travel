@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "convex/react";
 import { CityTable } from "@/components/admin/CityTable";
+import { getConvexHttpClient } from "@/lib/convex-http";
 import { api } from "../../../../../convex/_generated/api";
 import type { Id } from "../../../../../convex/_generated/dataModel";
 import type { AdminPageContext } from "../../admin";
-import { getConvexHttpClient } from "@/lib/convex-http";
 
 export const Route = createFileRoute("/_authenticated/admin/country/$countryId/")({
 	beforeLoad: async ({ params }) => {

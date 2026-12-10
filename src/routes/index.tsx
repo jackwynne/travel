@@ -15,30 +15,30 @@
  */
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "convex/react";
-import { useEffect, useRef, useState } from "react";
-import { api } from "../../convex/_generated/api";
-import type { Id } from "../../convex/_generated/dataModel";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+	ArrowUpRight,
+	ChevronRight,
+	Globe,
+	MapPin,
+	Plane,
+	Settings,
+} from "lucide-react";
 import { PlaceCardSkeleton } from "@/components/PlaceCard";
 import { Button } from "@/components/ui/button";
 import {
-	Map as MapView,
+	MapControls,
 	MapMarker,
+	Map as MapView,
 	MarkerContent,
 	MarkerTooltip,
-	MapControls,
 	useMap,
 } from "@/components/ui/map";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
-import {
-	Globe,
-	MapPin,
-	ChevronRight,
-	Settings,
-	ArrowUpRight,
-	Plane,
-} from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { api } from "../../convex/_generated/api";
+import type { Id } from "../../convex/_generated/dataModel";
 
 export const Route = createFileRoute("/")({
 	component: Home,
@@ -457,6 +457,15 @@ function HeroSection() {
 	)
 }
 
+const isValidCoordinate = (value: unknown): value is number =>
+	typeof value === "number" && Number.isFinite(value);
+const hasValidLngLat = (lat: unknown, lng: unknown) =>
+	isValidCoordinate(lat) && isValidCoordinate(lng);
+const getValidCoords = (lat: unknown, lng: unknown) =>
+	isValidCoordinate(lat) && isValidCoordinate(lng)
+		? { lat, lng }
+		: null;
+
 function MapSection() {
 	const countriesWithCities = useQuery(
 		api.functions.homepage.getCountriesWithCities,
@@ -478,19 +487,12 @@ function MapSection() {
 	const navigate = useNavigate();
 	const warnedSignatureRef = useRef<string | null>(null);
 
-	const isValidCoordinate = (value: unknown): value is number =>
-		typeof value === "number" && Number.isFinite(value);
-	const hasValidLngLat = (lat: unknown, lng: unknown) =>
-		isValidCoordinate(lat) && isValidCoordinate(lng);
-	const getValidCoords = (lat: unknown, lng: unknown) =>
-		isValidCoordinate(lat) && isValidCoordinate(lng)
-			? { lat, lng }
-			: null;
-
-	const allCitiesRaw =
-		countriesWithCities?.flatMap((country) =>
+	const allCitiesRaw = useMemo(
+		() => countriesWithCities?.flatMap((country) =>
 			country.cities.map((city) => ({ ...city, countryId: country._id })),
-		) ?? [];
+		) ?? [],
+		[countriesWithCities],
+	);
 
 	const allCities = allCitiesRaw.filter((city) =>
 		hasValidLngLat(city.lat, city.lng),
@@ -500,12 +502,9 @@ function MapSection() {
 		(selectedCountry === null
 			? allCitiesRaw
 			: allCitiesRaw.filter((city) => city.countryId === selectedCountry)
-		).filter((city) => hasValidLngLat(city.lat, city.lng)) ?? [];
+		).filter((city) => hasValidLngLat(city.lat, city.lng));
 
 	const cityById = new Map(allCities.map((city) => [city._id, city]));
-	const cityByIdRaw = new Map(
-		allCitiesRaw.map((city) => [city._id, city]),
-	);
 
 	const focusCity = focusCityId
 		? allCities.find((city) => city._id === focusCityId)
@@ -541,7 +540,7 @@ function MapSection() {
 				lng: city.lng,
 			}));
 
-		const invalidPlaces = (recentPlaces ?? [])
+		const invalidPlaces = recentPlaces
 			.filter((place) => !hasValidLngLat(place.lat, place.lng))
 			.map((place) => ({
 				id: place._id,
@@ -551,7 +550,8 @@ function MapSection() {
 				lng: place.lng,
 			}));
 
-		const invalidImages = (featuredImages ?? [])
+		const cityByIdRaw = new Map(allCitiesRaw.map((city) => [city._id, city]));
+		const invalidImages = featuredImages
 			.filter((image) => {
 				if (!image.cityId) return false;
 				const city = cityByIdRaw.get(image.cityId as Id<"city">);
@@ -593,7 +593,6 @@ function MapSection() {
 		});
 	}, [
 		allCitiesRaw,
-		cityByIdRaw,
 		countriesWithCities,
 		featuredImages,
 		recentPlaces,
@@ -797,7 +796,7 @@ function MapSection() {
 									setHoveredLocation(null);
 								}}
 								onBlurCapture={(event) => {
-									if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+									if (!event.currentTarget.contains(event.relatedTarget)) {
 										setFocusCityId(null);
 										setHoveredLocation(null);
 									}
@@ -900,14 +899,14 @@ function MapSection() {
 												const lat = place.lat ?? null;
 												const lng = place.lng ?? null;
 												const coords = getValidCoords(lat, lng);
-												setFocusCityId(place.cityId as Id<"city">);
+												setFocusCityId(place.cityId);
 													if (coords) {
 													setHoveredLocation({
 														label: `${place.name}, ${place.cityName}`,
-														cityId: place.cityId as Id<"city">,
+														cityId: place.cityId,
 														lat: coords.lat,
 														lng: coords.lng,
-														placeId: place._id as Id<"place">,
+														placeId: place._id,
 													});
 													} else {
 														setHoveredLocation(null);
@@ -918,14 +917,14 @@ function MapSection() {
 												const lat = place.lat ?? null;
 												const lng = place.lng ?? null;
 												const coords = getValidCoords(lat, lng);
-												setFocusCityId(place.cityId as Id<"city">);
+												setFocusCityId(place.cityId);
 													if (coords) {
 													setHoveredLocation({
 														label: `${place.name}, ${place.cityName}`,
-														cityId: place.cityId as Id<"city">,
+														cityId: place.cityId,
 														lat: coords.lat,
 														lng: coords.lng,
-														placeId: place._id as Id<"place">,
+														placeId: place._id,
 													});
 													} else {
 														setHoveredLocation(null);
@@ -1174,8 +1173,8 @@ function CountryShowcaseSection() {
 			<div className="px-4 md:px-8 py-8 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 b-grid-bg">
 				{countriesWithCities.map((country, i) => {
 					const citiesSorted = [...country.cities].sort((a, b) => {
-						const aScore = (a.lastVisitedYear ?? 0) * 12 + (a.lastVisitedMonth ?? 0);
-						const bScore = (b.lastVisitedYear ?? 0) * 12 + (b.lastVisitedMonth ?? 0);
+						const aScore = a.lastVisitedYear * 12 + a.lastVisitedMonth;
+						const bScore = b.lastVisitedYear * 12 + b.lastVisitedMonth;
 						return bScore - aScore;
 					})
 					return (
@@ -1209,7 +1208,7 @@ function CountryShowcaseSection() {
 									className="text-[10px] text-muted-foreground text-right"
 									style={{ fontFamily: monoFont }}
 								>
-									<span className="block">{country.lat?.toFixed(2)}, {country.lng?.toFixed(2)}</span>
+									<span className="block">{country.lat.toFixed(2)}, {country.lng.toFixed(2)}</span>
 									<span className="block">coords</span>
 								</div>
 							</div>

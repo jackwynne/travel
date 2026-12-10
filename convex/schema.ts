@@ -69,6 +69,8 @@ export default defineSchema({
 		lastVisitedAt: v.optional(v.number()),
 	})
 		.index("byCity_byCategory", ["cityId", "category"])
+		// City-only queries return places in creation order.
+		// eslint-disable-next-line @convex-dev/no-duplicate-indexes
 		.index("byCity", ["cityId"])
 		.index("byCategory", ["category"]),
 	image: defineTable({

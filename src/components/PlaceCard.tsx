@@ -2,15 +2,13 @@ import { Link } from "@tanstack/react-router";
 import { MapPin, Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-	type Category,
-	getCategoryLabel,
-} from "@/lib/category-utils";
+import { getCategoryLabel } from "@/lib/category-utils";
 import { cn } from "@/lib/utils";
+import type { Category } from "@/lib/category-utils";
 import type { Id } from "../../convex/_generated/dataModel";
 
 // Category color mapping for fallback gradients
-const categoryGradients: Record<Category, string> = {
+const categoryGradients: Partial<Record<Category, string>> & { other: string } = {
 	"gallery+museum": "from-purple-500/80 to-indigo-600/80",
 	park: "from-green-500/80 to-emerald-600/80",
 	restaurant: "from-orange-500/80 to-red-500/80",

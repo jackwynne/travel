@@ -21,7 +21,7 @@ type SetlistItem =
 			title: string;
 	  };
 
-const setlistTypeMap: Record<string, "piece" | "section" | "interval"> = {
+const setlistTypeMap: Partial<Record<string, "piece" | "section" | "interval">> = {
 	piece: "piece",
 	song: "piece",
 	track: "piece",
@@ -45,7 +45,9 @@ const normalizeSetlistItem = (item: SetlistItem) => {
 	const prefixMatch = /^([A-Za-z]+)\s*:\s*(.*)$/.exec(trimmed);
 	if (prefixMatch) {
 		const prefix = prefixMatch[1].toLowerCase();
-		const mappedType = setlistTypeMap[prefix];
+		const mappedType = Object.hasOwn(setlistTypeMap, prefix)
+			? setlistTypeMap[prefix]
+			: undefined;
 		if (mappedType) {
 			const rawTitle = prefixMatch[2].trim();
 			let title = rawTitle || prefixMatch[1];

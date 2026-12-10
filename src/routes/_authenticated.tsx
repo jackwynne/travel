@@ -1,7 +1,7 @@
 import { Outlet, createFileRoute, redirect } from '@tanstack/react-router';
 import { ConvexProviderWithAuth } from "convex/react";
-import { useConvexAuthFromWorkOS } from "@/lib/convex-workos-auth";
 import { getAuth, getSignInUrl } from '@workos/authkit-tanstack-react-start';
+import { useConvexAuthFromWorkOS } from "@/lib/convex-workos-auth";
 
 export const Route = createFileRoute('/_authenticated')({
   loader: async ({ location }) => {

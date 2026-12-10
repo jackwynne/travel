@@ -30,7 +30,7 @@ export const create = mutation({
 	returns: v.id("concert"),
 	handler: async (ctx, args) => {
 		await requireAuth(ctx);
-		const place = await ctx.db.get(args.concert.placeId);
+		const place = await ctx.db.get("place", args.concert.placeId);
 		if (!place) {
 			throw new Error("Place not found");
 		}
@@ -51,19 +51,19 @@ export const update = mutation({
 	handler: async (ctx, args) => {
 		await requireAuth(ctx);
 		const { _id, _creationTime, ...updates } = args.concert;
-		const concert = await ctx.db.get(_id);
+		const concert = await ctx.db.get("concert", _id);
 		if (!concert) {
 			throw new Error("Concert not found");
 		}
 
 		if (updates.placeId) {
-			const place = await ctx.db.get(updates.placeId);
+			const place = await ctx.db.get("place", updates.placeId);
 			if (!place) {
 				throw new Error("Place not found");
 			}
 		}
 
-		return await ctx.db.patch(_id, {
+		return await ctx.db.patch("concert", _id, {
 			...updates,
 		});
 	},
@@ -79,11 +79,11 @@ export const remove = mutation({
 	returns: v.null(),
 	handler: async (ctx, args) => {
 		await requireAuth(ctx);
-		const concert = await ctx.db.get(args.id);
+		const concert = await ctx.db.get("concert", args.id);
 		if (!concert) {
 			throw new Error("Concert not found");
 		}
-		await ctx.db.delete(args.id);
+		await ctx.db.delete("concert", args.id);
 		return null;
 	},
 });
@@ -99,13 +99,13 @@ export const setFeaturedImage = mutation({
 	returns: v.null(),
 	handler: async (ctx, args) => {
 		await requireAuth(ctx);
-		const concert = await ctx.db.get(args.concertId);
+		const concert = await ctx.db.get("concert", args.concertId);
 		if (!concert) {
 			throw new Error("Concert not found");
 		}
 
 		if (args.imageId) {
-			const image = await ctx.db.get(args.imageId);
+			const image = await ctx.db.get("image", args.imageId);
 			if (!image) {
 				throw new Error("Image not found");
 			}
@@ -117,7 +117,7 @@ export const setFeaturedImage = mutation({
 			}
 		}
 
-		await ctx.db.patch(args.concertId, {
+		await ctx.db.patch("concert", args.concertId, {
 			featuredImageId: args.imageId,
 		});
 
@@ -134,7 +134,7 @@ export const getOne = query({
 	},
 	returns: v.union(concertValidator, v.null()),
 	handler: async (ctx, args) => {
-		return await ctx.db.get(args.id);
+		return await ctx.db.get("concert", args.id);
 	},
 });
 

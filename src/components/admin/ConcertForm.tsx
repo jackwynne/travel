@@ -52,7 +52,7 @@ const formatIntervalLine = (title: string) => {
 	return `Interval: ${trimmed}`;
 };
 
-const formatSetlistInput = (items: SetlistItem[] | undefined) => {
+const formatSetlistInput = (items: Array<SetlistItem> | undefined) => {
 	if (!items || items.length === 0) return "";
 	return items
 		.map((item) => {
@@ -76,7 +76,9 @@ const parseSetlistInput = (value: string) =>
 		const prefixMatch = /^([A-Za-z]+)\s*:\s*(.*)$/.exec(line);
 		if (prefixMatch) {
 			const prefix = prefixMatch[1].toLowerCase();
-			const mappedType = setlistTypeMap[prefix];
+			const mappedType = Object.hasOwn(setlistTypeMap, prefix)
+				? setlistTypeMap[prefix]
+				: undefined;
 			if (mappedType) {
 				const rawTitle = prefixMatch[2].trim();
 				let title =
@@ -156,7 +158,7 @@ export function ConcertForm({
 			title: concert?.title ?? "",
 			placeId: concert?.placeId ?? "",
 			dateTime: timestampToDatetimeLocal(concert?.dateTime),
-			performers: concert?.performers?.join("\n") ?? "",
+			performers: concert?.performers.join("\n") ?? "",
 			supportingPerformers: concert?.supportingPerformers?.join("\n") ?? "",
 			setlist: formatSetlistInput(concert?.setlist),
 			notes: concert?.notes ?? "",
@@ -259,7 +261,7 @@ export function ConcertForm({
 						<Label>Venue</Label>
 						<Select
 							value={field.state.value}
-							onValueChange={(value) => field.handleChange(value)}
+							onValueChange={(value) => field.handleChange(value ?? "")}
 						>
 							<SelectTrigger className="w-full">
 								<span className="truncate">

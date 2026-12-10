@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import type { AdminPageContext } from "../admin";
 import { FeaturedImagesTable } from "@/components/admin";
+import type { AdminPageContext } from "../admin";
 
 export const Route = createFileRoute("/_authenticated/admin/featured")({
 	beforeLoad: () => {

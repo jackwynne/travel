@@ -8,7 +8,7 @@ interface BreadcrumbItem {
 }
 
 interface AdminBreadcrumbProps {
-	items: BreadcrumbItem[];
+	items: Array<BreadcrumbItem>;
 }
 
 export function AdminBreadcrumb({ items }: AdminBreadcrumbProps) {

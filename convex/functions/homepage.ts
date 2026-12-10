@@ -31,7 +31,7 @@ export const getFeaturedImages = query({
 
 				if (image.location) {
 					if (image.location.imageType === "city") {
-						const city = await ctx.db.get(image.location.locationId);
+						const city = await ctx.db.get("city", image.location.locationId);
 						if (city) {
 							locationName = city.name;
 							cityId = city._id;
@@ -42,13 +42,13 @@ export const getFeaturedImages = query({
 							lng = cityLng;
 						}
 					} else if (image.location.imageType === "place") {
-						const place = await ctx.db.get(image.location.locationId);
+						const place = await ctx.db.get("place", image.location.locationId);
 						if (place) {
 							placeId = place._id;
 							locationName = place.name;
 							placeLat = place.lat ?? null;
 							placeLng = place.lng ?? null;
-							const city = await ctx.db.get(place.cityId);
+							const city = await ctx.db.get("city", place.cityId);
 							if (city) {
 								cityId = city._id;
 								countryId = city.countryId;

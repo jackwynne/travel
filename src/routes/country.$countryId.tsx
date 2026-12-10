@@ -7,15 +7,15 @@ import {
 import { useQuery } from "convex/react";
 import {
 	ArrowUpRight,
+	Calendar,
 	ChevronRight,
 	Globe,
 	MapPin,
+	Navigation,
 	Plane,
 	Settings,
-	Calendar,
-	Navigation,
 } from "lucide-react";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import {
 	Map as MapComponent,
@@ -56,10 +56,8 @@ function CountryPage() {
 	const citiesSorted = useMemo(() => {
 		if (!cities) return [];
 		return [...cities].sort((a, b) => {
-			const aScore =
-				(a.lastVistitedYear ?? 0) * 12 + (a.lastVistitedMonth ?? 0);
-			const bScore =
-				(b.lastVistitedYear ?? 0) * 12 + (b.lastVistitedMonth ?? 0);
+			const aScore = a.lastVistitedYear * 12 + a.lastVistitedMonth;
+			const bScore = b.lastVistitedYear * 12 + b.lastVistitedMonth;
 			return bScore - aScore;
 		});
 	}, [cities]);
@@ -233,7 +231,7 @@ function CountryPage() {
 											showZoom
 											showCompass
 										/>
-										<MapBoundsFitter cities={citiesSorted} />
+										<MapBoundsFitter key={country._id} cities={citiesSorted} />
 										{citiesSorted.map((city) => (
 											<MapMarker
 												key={city._id}
@@ -528,10 +526,12 @@ function MapBoundsFitter({
 	cities: Array<{ lng: number; lat: number }>;
 }) {
 	const { map, isLoaded } = useMap();
+	const fittedMap = useRef<typeof map>(null);
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: fit bounds once on load
 	useEffect(() => {
-		if (!map || !isLoaded || cities.length === 0) return;
+		if (!map || !isLoaded || cities.length === 0 || fittedMap.current === map) return;
+		// Preserve the camera position after the initial fit.
+		fittedMap.current = map;
 
 		if (cities.length === 1) {
 			map.flyTo({
@@ -564,7 +564,7 @@ function MapBoundsFitter({
 			],
 			{ padding: 60, duration: 800 },
 		);
-	}, [map, isLoaded]);
+	}, [map, isLoaded, cities]);
 
 	return null;
 }

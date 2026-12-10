@@ -1,18 +1,18 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "convex/react";
 import {
+	ArrowUpRight,
+	Camera,
 	ChevronRight,
 	Globe,
+	Layers,
 	MapPin,
+	Navigation,
 	Plane,
 	Route as RouteIcon,
 	Search,
 	Settings,
 	Star,
-	ArrowUpRight,
-	Camera,
-	Navigation,
-	Layers,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -32,14 +32,11 @@ import {
 	MarkerTooltip,
 	useMap,
 } from "@/components/ui/map";
-import {
-	type Category,
-	getAllCategories,
-	getCategoryLabel,
-} from "@/lib/category-utils";
+import { getAllCategories, getCategoryLabel } from "@/lib/category-utils";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { api } from "../../convex/_generated/api";
+import type { Category } from "@/lib/category-utils";
 import type { Doc, Id } from "../../convex/_generated/dataModel";
 
 export const Route = createFileRoute("/country/$countryId/city/$cityId")({
@@ -90,7 +87,6 @@ function CityPage() {
 
 	// Filter places by search query (for table)
 	const filteredPlacesForTable = useMemo(() => {
-		if (!filteredPlacesByCategory) return [];
 		if (!searchQuery.trim()) return filteredPlacesByCategory;
 		const query = searchQuery.toLowerCase();
 		return filteredPlacesByCategory.filter(
@@ -116,10 +112,10 @@ function CityPage() {
 	// Get route coordinates
 	const routeCoordinates = useMemo(() => {
 		if (!selectedRoute || !places) return [];
-		const coords: [number, number][] = [];
+		const coords: Array<[number, number]> = [];
 		for (const stop of selectedRoute.stops) {
 			const place = places.find((p) => p._id === stop.placeId);
-			if (place?.lng != null && place?.lat != null) {
+			if (place?.lng != null && place.lat != null) {
 				coords.push([place.lng, place.lat]);
 			}
 		}
@@ -602,8 +598,8 @@ function MapSection({
 	focusedPlace,
 }: {
 	city: Doc<"city">;
-	placesWithCoords: Place[];
-	routeCoordinates: [number, number][];
+	placesWithCoords: Array<Place>;
+	routeCoordinates: Array<[number, number]>;
 	categoryFilter: Category | null;
 	setCategoryFilter: (cat: Category | null) => void;
 	categoriesWithCounts: Array<{
@@ -669,7 +665,7 @@ function MapSection({
 					<MapControls position="bottom-right" showZoom showCompass />
 					<MapFocusController
 						location={
-							focusedPlace?.lat != null && focusedPlace?.lng != null
+							focusedPlace?.lat != null && focusedPlace.lng != null
 								? { lat: focusedPlace.lat, lng: focusedPlace.lng }
 								: null
 						}
@@ -736,7 +732,7 @@ function PlacesCatalogSection({
 	onPlaceHover,
 	totalFiltered,
 }: {
-	places: Place[];
+	places: Array<Place>;
 	searchQuery: string;
 	setSearchQuery: (q: string) => void;
 	onPlaceSelect: (place: Place) => void;
@@ -974,8 +970,8 @@ function RoutesSection({
 	selectedRouteId,
 	onRouteSelect,
 }: {
-	routes: RouteDoc[];
-	places: Place[];
+	routes: Array<RouteDoc>;
+	places: Array<Place>;
 	selectedRouteId: Id<"route"> | null;
 	onRouteSelect: (id: Id<"route"> | null) => void;
 }) {
@@ -1013,7 +1009,7 @@ function RoutesSection({
 								);
 								return place?.name;
 							})
-							.filter(Boolean) as string[];
+							.filter(Boolean) as Array<string>;
 
 						return (
 							<button

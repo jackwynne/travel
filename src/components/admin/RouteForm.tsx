@@ -42,12 +42,15 @@ export function RouteForm({
 	const createRoute = useMutation(api.functions.route.create);
 	const updateRoute = useMutation(api.functions.route.update);
 	const places = useQuery(api.functions.place.getMany, { cityId });
+	const defaultStops: Array<z.infer<typeof stopSchema>> = route?.stops ?? [
+		{ placeId: "", notes: "" },
+	];
 
 	const form = useForm({
 		defaultValues: {
 			name: route?.name ?? "",
 			description: route?.description ?? "",
-			stops: route?.stops ?? [{ placeId: "", notes: "" }],
+			stops: defaultStops,
 		},
 		onSubmit: async ({ value }) => {
 			const validated = routeSchema.parse({
@@ -189,7 +192,7 @@ export function RouteForm({
 													<Select
 														value={placeField.state.value}
 														onValueChange={(value) =>
-															placeField.handleChange(value)
+															placeField.handleChange(value ?? "")
 														}
 													>
 														<SelectTrigger className="w-full">

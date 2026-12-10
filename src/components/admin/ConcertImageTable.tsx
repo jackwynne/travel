@@ -19,27 +19,10 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import { api } from "../../../convex/_generated/api";
-import type { Id } from "../../../convex/_generated/dataModel";
 import { ConcertImageUploadForm } from "./ConcertImageUploadForm";
 import { ImageEditForm } from "./ImageEditForm";
-
-type ImageWithUrl = {
-	_id: Id<"image">;
-	_creationTime: number;
-	bucket: string;
-	key: string;
-	dateTime?: number;
-	lat?: number;
-	lng?: number;
-	description?: string;
-	iconImage?: string;
-	featured?: boolean;
-	location?: {
-		imageType: "place" | "city" | "concert";
-		locationId: Id<"place"> | Id<"city"> | Id<"concert">;
-	};
-	url: string | null;
-};
+import type { Id } from "../../../convex/_generated/dataModel";
+import type { ImageWithUrl } from "./ImageEditForm";
 
 interface ConcertImageTableProps {
 	concertId: Id<"concert">;

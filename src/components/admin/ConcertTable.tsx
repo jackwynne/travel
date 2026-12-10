@@ -22,8 +22,8 @@ import {
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 import { api } from "../../../convex/_generated/api";
-import type { Doc } from "../../../convex/_generated/dataModel";
 import { ConcertForm } from "./ConcertForm";
+import type { Doc } from "../../../convex/_generated/dataModel";
 
 export function ConcertTable() {
 	const concerts = useQuery(api.functions.concert.getMany, {});
@@ -76,7 +76,7 @@ export function ConcertTable() {
 		return new Date(timestamp).toLocaleString();
 	};
 
-	const formatListPreview = (items: string[], limit = 2) => {
+	const formatListPreview = (items: Array<string>, limit = 2) => {
 		if (items.length === 0) return "—";
 		const visible = items.slice(0, limit).join(", ");
 		const remaining = items.length - limit;
@@ -169,7 +169,7 @@ export function ConcertTable() {
 											</Button>
 											<Link
 												to="/admin/concerts/$concertId"
-												params={{ concertId: concert._id as string }}
+												params={{ concertId: concert._id }}
 												className={cn(
 													buttonVariants({ variant: "ghost", size: "icon-sm" }),
 												)}

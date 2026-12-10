@@ -46,12 +46,12 @@ export const update = mutation({
 	handler: async (ctx, args) => {
 		await requireAuth(ctx);
 		const { _id, _creationTime, ...updates } = args.country;
-		const country = await ctx.db.get(_id);
+		const country = await ctx.db.get("country", _id);
 		if (!country) {
 			throw new Error("Country not found");
 		}
 
-		return await ctx.db.patch(_id, {
+		return await ctx.db.patch("country", _id, {
 			...updates,
 		});
 	},
@@ -66,7 +66,7 @@ export const getOne = query({
 	},
 	returns: v.union(countryValidator, v.null()),
 	handler: async (ctx, args) => {
-		return await ctx.db.get(args.id);
+		return await ctx.db.get("country", args.id);
 	},
 });
 
@@ -91,11 +91,11 @@ export const remove = mutation({
 	returns: v.null(),
 	handler: async (ctx, args) => {
 		await requireAuth(ctx);
-		const country = await ctx.db.get(args.id);
+		const country = await ctx.db.get("country", args.id);
 		if (!country) {
 			throw new Error("Country not found");
 		}
-		await ctx.db.delete(args.id);
+		await ctx.db.delete("country", args.id);
 		return null;
 	},
 });

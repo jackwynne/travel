@@ -14,9 +14,7 @@ export interface ExifData {
  * Extract EXIF metadata from an image file
  * Returns GPS coordinates and capture datetime if available
  */
-export async function extractExifData(
-	fileBuffer: ArrayBuffer,
-): Promise<ExifData> {
+export function extractExifData(fileBuffer: ArrayBuffer): ExifData {
 	try {
 		const tags = ExifReader.load(fileBuffer, { expanded: true });
 
@@ -24,9 +22,10 @@ export async function extractExifData(
 		let lat: number | null = null;
 		let lng: number | null = null;
 
-		if (tags.gps?.Latitude && tags.gps?.Longitude) {
-			lat = tags.gps.Latitude;
-			lng = tags.gps.Longitude;
+		const { Latitude: latitude, Longitude: longitude } = tags.gps ?? {};
+		if (latitude != null && longitude != null) {
+			lat = latitude;
+			lng = longitude;
 		}
 
 		// Extract datetime - try DateTimeOriginal first, then DateTime

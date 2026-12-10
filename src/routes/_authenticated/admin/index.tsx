@@ -1,7 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Globe, Palette, MapPin, Building2, Image, Star, Music } from "lucide-react";
-import type { AdminPageContext } from "../admin";
-
+import { Link, createFileRoute } from "@tanstack/react-router";
+import { Building2, Globe, Image, MapPin, Music, Palette, Star } from "lucide-react";
 import {
 	Card,
 	CardContent,
@@ -9,6 +7,8 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
+import type { AdminPageContext } from "../admin";
+
 
 export const Route = createFileRoute("/_authenticated/admin/")({
 	beforeLoad: () => {
